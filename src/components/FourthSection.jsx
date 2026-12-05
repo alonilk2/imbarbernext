@@ -20,160 +20,191 @@ const RowsPhotoAlbum = dynamic(
 const rawPhotos = [
   {
     src: "/assets/images/IMG_2693.jpg",
+    alt: "משתתפים עם סינרים עומדים ליד עמדות התספורת",
     width: 300,
     height: 400,
   },
   {
     src: "/assets/images/IMG_5753.jpg",
+    alt: "אדם יושב בכיסא מספרה מול עמדת העבודה",
     width: 300,
     height: 400,
   },
   {
     src: "/assets/images/IMG_6657.jpg",
+    alt: "ספר גוזר את שיערו של לקוח היושב בכיסא",
     width: 300,
     height: 400,
   },
   {
     src: "/assets/images/IMG_7135.jpg",
+    alt: "שני אנשים מציגים תעודה במספרה",
     width: 300,
     height: 400,
   },
   {
     src: "/assets/images/IMG_7152.jpg",
+    alt: "ספר עובד על השיער בחלק העליון של הראש",
     width: 300,
     height: 400,
   },
   {
     src: "/assets/images/IMG_6661.jpg",
+    alt: "ספר מקצר את צדי הראש במכונת תספורת",
     width: 4,
     height: 6,
   },
   {
     src: "/assets/images/IMG_6663.jpg",
+    alt: "ספר עומד מאחורי לקוח במהלך תספורת",
     width: 4,
     height: 6,
   },
   {
     src: "/assets/images/366422800_1577079526152606_7295038832287343510_n.jpg",
+    alt: "צילום רחב של כמה עמדות תספורת פעילות",
     width: 300,
     height: 400,
   },
   {
     src: "/assets/images/367363791_6396963823686581_6020232073178473218_n.jpg",
+    alt: "שני אנשים מציגים תעודה ליד תאורת טבעת",
     width: 300,
     height: 400,
   },
   {
     src: "/assets/images/365973163_3611257245820627_9153701522228245834_n.webp",
+    alt: "משתתף מציג תעודה לצד ספר בסינר",
     width: 300,
     height: 400,
   },
   {
     src: "/assets/images/366123880_957821968765001_4965962855025676254_n.webp",
+    alt: "משתתף יושב ומחזיק תעודה בשתי ידיים",
     width: 300,
     height: 400,
   },
 
   {
     src: "/assets/images/IMG_1866-min.webp",
+    alt: "משתתפים יושבים מול מדריכים במספרה",
     width: 400,
     height: 600,
   },
   {
     src: "/assets/images/IMG_1881-min.webp",
+    alt: "מדריך מציג חומר לימוד ליד לוח לבן",
     width: 400,
     height: 600,
   },
   {
     src: "/assets/images/IMG_1893-min.webp",
+    alt: "מדריכים ומשתתפים בין עמדות הספרות",
     width: 400,
     height: 600,
   },
   {
     src: "/assets/images/IMG_5107-min.jpg",
+    alt: "משתתפים צופים בהסבר מול המסך",
     width: 400,
     height: 600,
   },
   {
     src: "/assets/images/IMG_5115-min.jpg",
+    alt: "הדגמה מעשית של תספורת מול משתתפים",
     width: 400,
     height: 700,
   },
 
   {
     src: "/assets/images/IMG_5116-min.jpg",
+    alt: "צופים עומדים סביב כיסא בזמן הדגמת תספורת",
     width: 400,
     height: 700,
   },
   {
     src: "/assets/images/IMG_5126-min.jpg",
+    alt: "שני אנשים מדגימים שלב בתספורת ליד כיסא",
     width: 400,
     height: 700,
   },
   {
     src: "/assets/images/IMG_5127-min.jpg",
+    alt: "מדריכים עומדים לצד לקוח בכיסא במהלך ההדרכה",
     width: 400,
     height: 700,
   },
   {
     src: "/assets/images/IMG_5128-min.jpg",
+    alt: "מדריכים משוחחים עם משתתפים ליד המסך",
     width: 400,
     height: 700,
   },
   {
     src: "/assets/images/IMG_5129-min.jpg",
+    alt: "שני אנשים עומדים לצד עמדת עבודה ומסך",
     width: 400,
     height: 700,
   },
 
   {
     src: "/assets/images/IMG_2076-min.jpg",
+    alt: "ספר עובד על שיערו של לקוח ואדם נוסף מתבונן",
     width: 400,
     height: 600,
   },
   {
     src: "/assets/images/IMG_2080-min.jpg",
+    alt: "משתתפים עומדים ליד עמדת תספורת בזמן תרגול",
     width: 400,
     height: 600,
   },
   {
     src: "/assets/images/IMG_2083-min.jpg",
+    alt: "אדם בסינר מדגים ליד עמדת תספורת",
     width: 400,
     height: 600,
   },
 
   {
     src: "/assets/images/IMG_2092-min.jpg",
+    alt: "ספר עובד עם הידיים על שיערו של לקוח",
     width: 400,
     height: 600,
   },
   {
     src: "/assets/images/IMG_2101-min.jpg",
+    alt: "ספר מדגים תספורת בתקריב",
     width: 400,
     height: 600,
   },
   {
     src: "/assets/images/IMG_2132-min.jpg",
+    alt: "שני אנשים מצטלמים ליד תאורת טבעת",
     width: 400,
     height: 600,
   },
   {
     src: "/assets/images/IMG_2136-min.jpg",
+    alt: "ספר מתרגל ליד כיסא תחת תאורת טבעת",
     width: 400,
     height: 600,
   },
   {
     src: "/assets/images/IMG_2161-min.jpg",
+    alt: "קבוצה צופה בעבודה על שיערו של לקוח",
     width: 400,
     height: 600,
   },
   {
     src: "/assets/images/IMG_2174-min.jpg",
+    alt: "שני מדריכים מתבוננים בלקוח בכיסא המספרה",
     width: 400,
     height: 600,
   },
   {
     src: "/assets/images/IMG_2182-min.jpg",
+    alt: "ספר עובד על שיערו של לקוח ליד מראה מוארת",
     width: 400,
     height: 600,
   },
@@ -380,7 +411,7 @@ export default function FourthSection() {
               >
                 ›
               </button>
-              <div className="reviews-slider__dots" role="tablist" aria-label="בחירת המלצה">
+              <div className="reviews-slider__dots" role="group" aria-label="בחירת המלצה">
                 {Array.from({ length: pageCount }).map((_, index) => {
                   const isActive = index === currentIndex;
                   return (

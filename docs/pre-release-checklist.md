@@ -21,3 +21,9 @@ Do not merge or deploy this branch with the assumption that it certifies complia
 - Privacy Protection Authority: [notice at collection](https://www.gov.il/he/pages/duty_to_notify), [outsourcing](https://www.gov.il/he/pages/data_security_outsourcing), [transfers overseas](https://www.gov.il/BlobFolder/legalinfo/infoabroad/en/infoabroad.pdf).
 - [EmailJS privacy terms](https://www.emailjs.com/legal/privacy-policy/) and [Google Maps key security](https://developers.google.com/maps/api-security-best-practices).
 - Commission for Equal Rights: [accessibility](https://www.gov.il/he/pages/website_accessibility?chapterIndex=8), [accessibility statement](https://www.gov.il/he/pages/declaration_website_accessibility).
+
+## Verification recorded on 2026-12-05
+
+- Static export passed in fallback mode and in enabled mode with fictional controller fixtures. Browser tests at 390 px and 1280 px checked labels and keyboard focus, rejected an invalid phone without a request, and exercised minimized payload, success/reset and failure/retained input against mocked EmailJS responses. No real lead was sent.
+- Follow-up axe-core scan of the built site at 390 px and 1280 px, including the lazily loaded gallery, reported no automatic WCAG A/AA violations in the tested states after fixing SVG semantics and adding 31 photo descriptions. Color contrast, visible label/name matching and video captions still require manual review. The scan did not cover the external booking flow or constitute a legal accessibility audit.
+- `npm audit --omit=dev` reported zero known findings in the current dependency tree after removing unused dependencies, updating Next and pinning a tested patched PostCSS override. Periodically verify whether upstream Next allows dropping that override.

@@ -33,7 +33,7 @@ export default function Socials({
         style={defaultLinkStyle}
         aria-label="Facebook"
       >
-        <SiFacebook viewBox="-5 -5 32 32" size={iconSize} stroke="black" strokeWidth={1} />
+        <SiFacebook aria-hidden="true" focusable="false" viewBox="-5 -5 32 32" size={iconSize} stroke="black" strokeWidth={1} />
       </a>
       <a
         href={links.instagram}
@@ -42,7 +42,7 @@ export default function Socials({
         style={defaultLinkStyle}
         aria-label="Instagram"
       >
-        <SiInstagram viewBox="-5 -5 32 32" size={iconSize} stroke="black" strokeWidth={1} />
+        <SiInstagram aria-hidden="true" focusable="false" viewBox="-5 -5 32 32" size={iconSize} stroke="black" strokeWidth={1} />
       </a>
       <a
         href={links.tiktok}
@@ -51,7 +51,7 @@ export default function Socials({
         style={defaultLinkStyle}
         aria-label="TikTok"
       >
-        <SiTiktok viewBox="-5 -5 32 32" size={iconSize} stroke="black" strokeWidth={1} />
+        <SiTiktok aria-hidden="true" focusable="false" viewBox="-5 -5 32 32" size={iconSize} stroke="black" strokeWidth={1} />
       </a>
     </div>
   );
