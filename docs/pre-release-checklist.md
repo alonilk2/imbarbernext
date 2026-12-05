@@ -1,0 +1,23 @@
+# Pre-release checks: privacy, accessibility and operations
+
+Do not merge or deploy this branch with the assumption that it certifies compliance. Default mode does not collect personal data through the application form, and shows the existing phone alternative. The test fixtures must never be used in production.
+
+## Before re-enabling collection
+
+- Confirm the legal name of the controller and the email for access/correction requests. Set `NEXT_PUBLIC_APPLICATION_CONTROLLER` and `NEXT_PUBLIC_APPLICATION_PRIVACY_EMAIL` to the verified values.
+- Confirm that the notice accurately describes the actual recipients, purposes and US processing, including what happens to submissions after EmailJS relays the message. Check the actual mailbox/CRM recipients, retention/deletion and who can access them. Confirm whether a more extensive notice is required for other channels; the appointment provider is separate.
+- Map EmailJS processing and onward transfer. Have the business verify the applicable lawful transfer basis, written recipient commitments and processor arrangement; do not infer that the provider's terms are sufficient. Check origin allowlist (apex and, if necessary, www), template field mapping and server-side abuse controls. Test one non-personal submission into a sandbox mailbox before production.
+- Only then set `NEXT_PUBLIC_APPLICATION_FORM_ENABLED=true` for the production build if authorized. The client-side in-flight guard is for accidental duplicates and does not replace provider-side controls.
+
+## Before declaring accessibility or releasing
+
+- Verify entity status and applicable accessibility duties or documented exemption, then test the actual experience against applicable Israeli Standard 5568: keyboard-only, screen reader, mobile/zoom, contrast, videos and the third-party appointment journey. Approve the factual physical accessibility arrangements and contact details before writing the accessibility statement. Do not declare full conformance solely from automated checks.
+- Check the published course success guarantee and whether sales are concluded by phone/online. Confirm applicable consumer disclosures and cancellation procedures with the business.
+- Verify separate GitHub administrator controls: require pull requests and passing checks for main, restrict deploy branch writers, review Dependabot/secret scanning/members, and preserve CNAME and .nojekyll on Pages. Review Google Maps Static API-only and referrer restrictions in Cloud Console before enabling the embedded map; the directions link works without the key.
+- Build both form configurations, run `npm run test:export` with matching environment variables and rerun audit. The CI workflow does not publish anything. Remaining noncritical findings do not imply this static site is secure; triage them separately. Before deploy, verify public asset URLs, map fallback, canonical/favicons if the SEO branch is included, consent wording, and deployment rollback.
+
+## Official references
+
+- Privacy Protection Authority: [notice at collection](https://www.gov.il/he/pages/duty_to_notify), [outsourcing](https://www.gov.il/he/pages/data_security_outsourcing), [transfers overseas](https://www.gov.il/BlobFolder/legalinfo/infoabroad/en/infoabroad.pdf).
+- [EmailJS privacy terms](https://www.emailjs.com/legal/privacy-policy/) and [Google Maps key security](https://developers.google.com/maps/api-security-best-practices).
+- Commission for Equal Rights: [accessibility](https://www.gov.il/he/pages/website_accessibility?chapterIndex=8), [accessibility statement](https://www.gov.il/he/pages/declaration_website_accessibility).

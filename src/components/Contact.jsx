@@ -1,4 +1,4 @@
-import { forwardRef } from "react";
+import { forwardRef, useState } from "react";
 import useWindowSize from "../hooks/useWindowSize";
 import Form from "./Form";
 
@@ -16,10 +16,11 @@ const MAP_URLS = {
   xlarge: buildMapUrl({ size: "1800x1024", zoom: 16 }),
 };
 
-const MAP_ALT_TEXT = "מפת הגעה לאקדמיית IM Barber ברחוב יקינטון 3, נוף הגליל";
+const MAP_ALT_TEXT = "מפת הגעה למספרה ולאקדמיה בנוף הגליל";
 
 const Contact = forwardRef(function Contact(_props, ref) {
   const { width } = useWindowSize();
+  const [showMap, setShowMap] = useState(false);
 
   const mapSrc = (() => {
     if (!width) return MAP_URLS.xlarge;
@@ -37,7 +38,7 @@ const Contact = forwardRef(function Contact(_props, ref) {
       aria-labelledby="contact-heading"
     >
       <div className="right-pane" dir="rtl">
-        <h5 id="contact-heading">רוצה עוד פרטים?</h5>
+        <h2 id="contact-heading">רוצה עוד פרטים?</h2>
         <p className="contact-text">
           כתובת: <br />
           מרכז חני סנטר, הלולב 25, נוף הגליל
@@ -48,13 +49,19 @@ const Contact = forwardRef(function Contact(_props, ref) {
             052-7481028
           </a>
         </p>
-                <div className="media-frame media-frame--map">
-          <img
-            src={mapSrc}
-            alt={MAP_ALT_TEXT}
-            loading="lazy"
-            decoding="async"
-          />
+        <div className="media-frame media-frame--map">
+          {showMap && MAP_KEY ? (
+            <img src={mapSrc} alt={MAP_ALT_TEXT} loading="lazy" decoding="async" referrerPolicy="strict-origin-when-cross-origin" />
+          ) : MAP_KEY ? (
+            <button type="button" onClick={() => setShowMap(true)} aria-label="הצגת מפה באמצעות Google Maps">
+              הצגת מפה באמצעות Google Maps
+            </button>
+          ) : null}
+          <p>
+            <a className="contact-link" href="https://www.google.com/maps/search/?api=1&amp;query=Halulav%2025%2C%20Nof%20HaGalil">
+              פתיחת הוראות הגעה ב־Google Maps
+            </a>
+          </p>
         </div>
         <Form />
       </div>

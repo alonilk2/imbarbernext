@@ -2,7 +2,7 @@ import { Html, Head, Main, NextScript } from "next/document";
 
 export default function Document() {
   return (
-    <Html lang="en">
+    <Html lang="he">
       <Head>
         <link rel="canonical" href="https://www.imbarber.com" />
       </Head>
