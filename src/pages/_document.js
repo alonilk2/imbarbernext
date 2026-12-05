@@ -3,9 +3,7 @@ import { Html, Head, Main, NextScript } from "next/document";
 export default function Document() {
   return (
     <Html lang="he">
-      <Head>
-        <link rel="canonical" href="https://www.imbarber.com" />
-      </Head>
+      <Head />
       <body>
         <Main />
         <NextScript />

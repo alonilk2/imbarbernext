@@ -8,6 +8,17 @@ import Navbar from "@/components/Navbar";
 import Head from "next/head";
 import { useEffect, useRef, useState } from "react";
 
+const SITE_NAME = "Mavlayev Barbershop | Academy";
+const SITE_URL = "https://imbarber.com/";
+const PAGE_TITLE = `${SITE_NAME} – מספרת גברים ואקדמיה לספרות בנוף הגליל`;
+const WEBSITE_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: SITE_NAME,
+  alternateName: "Mavlayev Barbershop",
+  url: SITE_URL,
+};
+
 export default function Home() {
   const contactRef = useRef(null);
   const [isFourthSectionVisible, setFourthSectionVisible] = useState(false);
@@ -37,7 +48,12 @@ export default function Home() {
   return (
     <>
       <Head>
-        <title>Mavlayev Academy - האקדמיה לספרות</title>
+        <title>{PAGE_TITLE}</title>
+        <link rel="canonical" href={SITE_URL} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(WEBSITE_SCHEMA) }}
+        />
         <meta
           name="description"
           content="ברוכים הבאים לMavlayev Academy - Academy & Barbershop, האקדמיה לספרות של Mavlayev Academy, מספרה לגברים ומוצרי שיער וטיפוח בנוף הגליל"
@@ -45,7 +61,7 @@ export default function Home() {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta
           property="og:title"
-          content="Mavlayev Academy - אקדמיה לספרות, מספרה לגברים, מוצרי שיער וטיפוח בנוף הגליל"
+          content={PAGE_TITLE}
         />
         <meta
           property="og:image"
@@ -55,15 +71,16 @@ export default function Home() {
           property="og:description"
           content="ברוכים הבאים לMavlayev Academy - Academy & Barbershop, האקדמיה לספרות של Mavlayev Academy, מספרה לגברים ומוצרי שיער וטיפוח בנוף הגליל"
         />
-        <meta property="og:url" content="https://www.imbarber.com" />
+        <meta property="og:url" content={SITE_URL} />
+        <meta property="og:site_name" content={SITE_NAME} />
         <meta
           name="keywords"
           content="Mavlayev, Academy, Barbershop, ספרות, נוף הגליל, תספורת, אקדמיה, מספרה, מוצרים למספרות, שיער, מכונות תספורת, מוצרי שיער, טיפוח, קורסים לספרות, קורסים לתספורת, לימודי ספרות, לימודי תספורת, הדרכות לספרים, הדרכות לתספורת, סדנאות לספרות, סדנאות לתספורת, מקצוע הספרות, מקצוע התספורת, ספרות גברים, ספר גברים, תספורת גברים, עיצוב שיער גברים"
         />
         <meta name="author" content="Idan Mavlayev" />
-        <link rel="icon" href="favicon.ico" />
+        <link rel="icon" type="image/png" sizes="96x96" href="/favicon-mavlayev.png" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
           href="https://fonts.googleapis.com/css2?family=Rubik:wght@300..900&display=swap"
           rel="stylesheet"

@@ -96,11 +96,11 @@ export default function Header({ contactRef }) {
       </div>
       <div className="content App-logo-bg">
         <div className="App-header__inner layout-container">
-          <h1 className="visually-hidden">Mavlayev's Academy - האקדמיה לספרות</h1>
+          <h1 className="visually-hidden">Mavlayev Barbershop | Academy - האקדמיה לספרות</h1>
           <div className="row line-container" aria-hidden="true">
             <div className="circle"></div>
             <div className="line"></div>
-            <div className="english-title">Mavlayev's Academy</div>
+            <div className="english-title" dir="ltr" lang="en">Mavlayev Barbershop | Academy</div>
             <div className="line"></div>
             <div className="circle"></div>
           </div>
