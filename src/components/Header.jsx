@@ -1,69 +1,35 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { withBasePath } from "@/constants";
 
 export default function Header({ contactRef }) {
-  const [shouldAutoplay, setShouldAutoplay] = useState(false);
-  const [requiresUserInteraction, setRequiresUserInteraction] = useState(false);
-  const [isMuted, setIsMuted] = useState(true);
+  const [playing, setPlaying] = useState(false);
+  const [videoError, setVideoError] = useState(false);
   const videoRef = useRef(null);
 
-  useEffect(() => {
-    if (typeof window === "undefined") {
+  const toggleVideo = async () => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (!video.paused) {
+      video.pause();
       return;
     }
-    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const updatePreference = () => {
-      const autoplayAllowed = !mediaQuery.matches;
-      setShouldAutoplay(autoplayAllowed);
-      setRequiresUserInteraction(!autoplayAllowed);
-      setIsMuted(true);
-    };
-    updatePreference();
-    mediaQuery.addEventListener("change", updatePreference);
-    return () => mediaQuery.removeEventListener("change", updatePreference);
-  }, []);
-
-  useEffect(() => {
-    if (!shouldAutoplay || !videoRef.current) {
-      return;
-    }
-
-    const attemptAutoplay = async () => {
-      try {
-        await videoRef.current.play();
-        setRequiresUserInteraction(false);
-      } catch (error) {
-        setRequiresUserInteraction(true);
-      }
-    };
-
-    attemptAutoplay();
-  }, [shouldAutoplay]);
-
-  const handleManualPlay = async () => {
-    if (!videoRef.current) {
-      return;
-    }
-
-    videoRef.current.muted = false;
-    setIsMuted(false);
-
+    setVideoError(false);
     try {
-      await videoRef.current.play();
-      setRequiresUserInteraction(false);
-    } catch (error) {
-      setRequiresUserInteraction(true);
+      await video.play();
+    } catch {
+      setVideoError(true);
     }
   };
 
   const scrollToComponent = () => {
+    const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
     if (contactRef?.current) {
-      contactRef.current.scrollIntoView({ behavior: "smooth" });
+      contactRef.current.scrollIntoView({ behavior });
       return;
     }
     const fallback = document.getElementById("contact-section");
     if (fallback) {
-      fallback.scrollIntoView({ behavior: "smooth" });
+      fallback.scrollIntoView({ behavior });
     }
   };
 
@@ -73,26 +39,20 @@ export default function Header({ contactRef }) {
         <video
           ref={videoRef}
           className="App-header__video"
-          loop
-          autoPlay={shouldAutoplay}
-          muted={isMuted}
+          id="academy-hero-video"
+          poster={withBasePath("/assets/hero-video-poster.webp")}
+          muted
           playsInline
-          preload="metadata"
-          controls={requiresUserInteraction || !isMuted}
+          preload="none"
+          aria-hidden="true"
+          onPlay={() => setPlaying(true)}
+          onPause={() => setPlaying(false)}
+          onEnded={() => setPlaying(false)}
+          onError={() => { setPlaying(false); setVideoError(true); }}
         >
           <source src={withBasePath("/assets/1.webm")} type="video/webm" />
           הדפדפן שלך אינו תומך בניגון וידאו.
         </video>
-        {requiresUserInteraction && (
-          <button
-            type="button"
-            className="App-header__playButton"
-            onClick={handleManualPlay}
-            aria-label="הפעלת הווידאו של האקדמיה"
-          >
-            ▶︎
-          </button>
-        )}
       </div>
       <div className="content App-logo-bg">
         <div className="App-header__inner layout-container">
@@ -127,6 +87,10 @@ export default function Header({ contactRef }) {
               לתאם שיחת ייעוץ
             </button>
           </div>
+          <button type="button" className="hero-motion-control" onClick={toggleVideo} aria-controls="academy-hero-video">
+            {playing ? "השהיית סרטון הרקע" : "הפעלת סרטון הרקע"}
+          </button>
+          {videoError && <p className="hero-motion-error" role="status">לא ניתן לנגן את סרטון הרקע. שאר האתר זמין כרגיל.</p>}
         </div>
       </div>
     </header>

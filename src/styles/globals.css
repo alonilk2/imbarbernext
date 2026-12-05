@@ -66,3 +66,7 @@ a {
 .policy-page h2 { font-size:clamp(1.15rem, 3vw, 1.6rem); margin-top:1.5rem; }
 .policy-page a:focus-visible, .site-policy-links a:focus-visible, .legal-nav-link:focus-visible { outline:3px solid #ffda66; outline-offset:3px; }
 .App > main {width:100%;}
+
+.hero-motion-control { min-height:44px; margin:.5rem 0; padding:.35rem .8rem; border:1px solid #fff; border-radius:.45rem; background:#111; color:#fff; font:inherit; font-size:.875rem; cursor:pointer; }
+.hero-motion-control:focus-visible { outline:3px solid #ffda66; outline-offset:3px; }
+.hero-motion-error { font-size:.875rem; color:#fff; }

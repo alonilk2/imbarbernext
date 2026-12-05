@@ -27,3 +27,8 @@ Do not merge or deploy this branch with the assumption that it certifies complia
 - Static export passed in fallback mode and in enabled mode with fictional controller fixtures. Browser tests at 390 px and 1280 px checked labels and keyboard focus, rejected an invalid phone without a request, and exercised minimized payload, success/reset and failure/retained input against mocked EmailJS responses. No real lead was sent.
 - Follow-up axe-core scan of the built site at 390 px and 1280 px, including the lazily loaded gallery, reported no automatic WCAG A/AA violations in the tested states after fixing SVG semantics and adding 31 photo descriptions. Color contrast, visible label/name matching and video captions still require manual review. The scan did not cover the external booking flow or constitute a legal accessibility audit.
 - `npm audit --omit=dev` reported zero known findings in the current dependency tree after removing unused dependencies, updating Next and pinning a tested patched PostCSS override. Periodically verify whether upstream Next allows dropping that override.
+
+## Preview follow-up
+
+- The decorative hero video uses a static poster, starts only on request, and can be paused and resumed with its keyboard-accessible control. This addresses the automatic-motion issue, not accessibility of all the other videos or the booking flow.
+- Before live delivery, verify whether EmailJS template history is enabled. Consider disabling it once confirmed appropriate. The provider’s log retention is separate from retention in the receiving business mailbox or CRM. Review the actual arrangement before changing provider settings.
