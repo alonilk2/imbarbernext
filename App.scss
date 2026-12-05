@@ -754,7 +754,7 @@ a {
       rgba(0, 127, 227, 0.25),
       rgba(0, 127, 227, 0.1)
     ),
-    url("/assets/brush2.png");
+    var(--asset-brush2, url("/assets/brush2.png"));
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
@@ -841,7 +841,7 @@ a {
       rgba(0, 0, 0, 0.95),
       rgba(0, 127, 227, 0.3)
     ),
-    url("/assets/2.png");
+    var(--asset-2, url("/assets/2.png"));
   background-position-y: 65%;
   min-height: clamp(28rem, 60vh, 38rem);
   overflow: hidden;
@@ -911,7 +911,7 @@ a {
       rgba(0, 127, 227, 0.25),
       rgba(0, 0, 0, 0.9)
     ),
-    url("/assets/brush.png");
+    var(--asset-brush, url("/assets/brush.png"));
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
@@ -1150,7 +1150,7 @@ a {
     left: 0;
     right: 0;
     bottom: 0;
-    background: url("/assets/lined-paper-2.png");
+    background: var(--asset-lined-paper-2, url("/assets/lined-paper-2.png"));
     opacity: 0.03;
     pointer-events: none;
   }
@@ -1194,7 +1194,7 @@ a {
     left: 0;
     right: 0;
     bottom: 0;
-    background: url("/assets/lined-paper-2.png");
+    background: var(--asset-lined-paper-2, url("/assets/lined-paper-2.png"));
     opacity: 0.03;
     pointer-events: none;
   }
@@ -1233,7 +1233,7 @@ a {
     left: 0;
     right: 0;
     bottom: 0;
-    background: url("/assets/lined-paper-2.png");
+    background: var(--asset-lined-paper-2, url("/assets/lined-paper-2.png"));
     opacity: 0.03;
     pointer-events: none;
   }

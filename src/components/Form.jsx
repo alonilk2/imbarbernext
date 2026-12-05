@@ -1,14 +1,17 @@
 import { useEffect, useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
-import { publickey } from "../constants";
+const preview = process.env.NEXT_PUBLIC_SITE_PREVIEW === "true";
+const serviceId = process.env.NEXT_PUBLIC_APPLICATION_SERVICE_ID?.trim();
+const templateId = process.env.NEXT_PUBLIC_APPLICATION_TEMPLATE_ID?.trim();
+const publicKey = process.env.NEXT_PUBLIC_APPLICATION_PUBLIC_KEY?.trim();
 
 const controller = process.env.NEXT_PUBLIC_APPLICATION_CONTROLLER?.trim();
 const privacyEmail = process.env.NEXT_PUBLIC_APPLICATION_PRIVACY_EMAIL?.trim();
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const formEnabled =
+const formEnabled = preview || (
   process.env.NEXT_PUBLIC_APPLICATION_FORM_ENABLED === "true" &&
   !!controller &&
-  emailPattern.test(privacyEmail ?? "");
+  emailPattern.test(privacyEmail ?? "") && !!serviceId && !!templateId && !!publicKey);
 
 export default function ApplicationForm() {
   const inFlight = useRef(false);
@@ -31,10 +34,16 @@ export default function ApplicationForm() {
       return;
     }
 
+    if (preview) {
+      form.reset();
+      setState("simulated");
+      return;
+    }
+
     inFlight.current = true;
     setState("loading");
     try {
-      await emailjs.send("service_c0mdbl5", "template_w3ffrb8", { name, phone, email }, { publicKey: publickey });
+      await emailjs.send(serviceId, templateId, { name, phone, email }, { publicKey });
       form.reset();
       setState("success");
     } catch {
@@ -51,6 +60,9 @@ export default function ApplicationForm() {
         <p>לפרטים על הלימודים אפשר להתקשר ל־<a href="tel:+972527481028">052-7481028</a>.</p>
       ) : (
         <>
+          {preview ? (
+            <p id="application-privacy">זהו טופס בדיקה בלבד. השתמשו בפרטים בדויים: השליחה מדומה, ושום פרט לא נשלח למספרה או ל־EmailJS.</p>
+          ) : (
           <p id="application-privacy">
             מסירת הפרטים היא מרצון ואין חובה חוקית למסור אותם. בלי הפרטים לא נוכל לטפל בפנייה שנשלחת דרך הטופס; אפשר גם להתקשר ל־
             <a href="tel:+972527481028">052-7481028</a>.
@@ -60,6 +72,7 @@ export default function ApplicationForm() {
             <a href={`mailto:${privacyEmail}`}>{privacyEmail}</a>
             {" "}למימוש זכות העיון במידע ולבקשת תיקונו לפי החוק.
           </p>
+          )}
           <form method="post" onSubmit={handleSubmit} aria-describedby="application-privacy" aria-busy={state === "loading"}>
             <div className="application-field">
               <label htmlFor="application-name">שם מלא (חובה)</label>
@@ -75,7 +88,7 @@ export default function ApplicationForm() {
             </div>
             <button type="submit" disabled={!ready || state === "loading"}>{state === "loading" ? "שולח…" : "שליחת פנייה"}</button>
           </form>
-          <p role="status">{state === "success" ? "הפנייה נשלחה." : ""}</p>
+          <p role="status">{state === "success" ? "הפנייה נשלחה." : state === "simulated" ? "בדיקת הטופס הצליחה. לא נשלח מידע." : ""}</p>
           <p role="alert">
             {state === "error" ? "לא הצלחנו לשלוח את הפנייה. הפרטים נשארו בטופס; אפשר לנסות שוב או להתקשר." : ""}
             {state === "invalid" ? "יש למלא שם, כתובת אימייל תקינה ומספר טלפון תקין." : ""}

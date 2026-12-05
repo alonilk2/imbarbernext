@@ -1,3 +1,4 @@
+import Link from "next/link";
 import React, { useState, useEffect, useMemo } from "react";
 import Socials from "./Socials";
 import useWindowSize from "@/hooks/useWindowSize";
@@ -56,6 +57,7 @@ const Navbar = () => {
         />
       </a>
       <div className="navbar__actions">
+        <Link className="legal-nav-link" href="/accessibility/">נגישות</Link>
         <Socials iconSize={isMobile ? 24 : 28} />
       </div>
     </nav>

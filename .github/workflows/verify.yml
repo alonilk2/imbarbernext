@@ -14,6 +14,9 @@ jobs:
       NEXT_TELEMETRY_DISABLED: 1
       NEXT_PUBLIC_APPLICATION_FORM_ENABLED: ${{ matrix.form }}
       NEXT_PUBLIC_APPLICATION_CONTROLLER: "Example controller for CI only"
+      NEXT_PUBLIC_APPLICATION_SERVICE_ID: test_service
+      NEXT_PUBLIC_APPLICATION_TEMPLATE_ID: test_template
+      NEXT_PUBLIC_APPLICATION_PUBLIC_KEY: test_public_key
       NEXT_PUBLIC_APPLICATION_PRIVACY_EMAIL: "example@example.invalid"
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683

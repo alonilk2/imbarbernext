@@ -54,3 +54,15 @@ a {
 .application-panel :is(a, input, button):focus-visible { outline: 3px solid #ffda66; outline-offset: 3px; }
 .application-panel button:disabled { opacity: .7; }
 .application-panel :is([role="status"], [role="alert"]):empty { margin: 0; }
+
+.preview-banner { padding: .5rem 1rem; background: #ffe9a8; color: #211702; text-align:center; font-size: .95rem; }
+.site-policy-links { display:flex; flex-wrap:wrap; justify-content:center; gap: .5rem 1.2rem; padding: .65rem; }
+.site-policy-links a, .legal-nav-link, .policy-page a { color:#b5ddff; text-decoration: underline; }
+.legal-nav-link { padding: .25rem; font-size: .875rem; white-space: nowrap; }
+.site-skip-link { position:absolute; z-index:10000; inset-inline-start:1rem; top:1rem; background:#fff; color:#000; padding:.5rem .85rem; transform:translateY(-200%); }
+.site-skip-link:focus { transform:none; }
+.policy-page { width: min(100% - 2rem, 48rem); margin: 2rem auto 4rem; color:#fff; background:#111; text-align:start; padding:clamp(1rem, 4vw, 2rem); border-radius:1rem; overflow-wrap:anywhere; box-sizing:border-box; }
+.policy-page h1 { font-size:clamp(1.65rem, 4vw, 2.5rem); }
+.policy-page h2 { font-size:clamp(1.15rem, 3vw, 1.6rem); margin-top:1.5rem; }
+.policy-page a:focus-visible, .site-policy-links a:focus-visible, .legal-nav-link:focus-visible { outline:3px solid #ffda66; outline-offset:3px; }
+.App > main {width:100%;}
