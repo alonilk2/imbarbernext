@@ -1,0 +1,172 @@
+/* Variations of the same poster layout. All saturated areas use $blue-primary. */
+:root[data-skin=club][data-blue]{
+  --brand:#007FE3;--ink:#080b10;--paper:#f6f7f8;--acid:var(--brand);
+  --bg:var(--paper);--surface:#e7ebef;--txt:var(--ink);--sub:#32383e;
+  --accent:#00599f;--line:#11192235;--button:var(--ink);--word:var(--ink);
+  --pad:clamp(32px,4.4vw,80px);--hero:clamp(510px,41.8vw,720px);
+  --size:clamp(62px,6.15vw,102px);--w:91%;--space:clamp(62px,6.7vw,112px);
+}
+[data-blue] body{font-family:Heebo,Arial,sans-serif}
+[data-blue] .brand{display:block;position:relative}
+[data-blue] .brand img{opacity:0}
+[data-blue] .brand:after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(to right,var(--brand) 38%,var(--word) 38%);
+  mask:var(--logo) center/100% auto no-repeat;
+  -webkit-mask:var(--logo) center/100% auto no-repeat;
+}
+[data-blue] footer{--word:#fff;background:var(--ink)}
+[data-blue] .bar{min-height:var(--bar)}
+[data-blue] .bar nav{font-weight:550}
+[data-blue] .book{background:transparent;border:1.5px solid currentColor;font-weight:650}
+[data-blue] .book svg{color:var(--brand)}
+[data-blue] .book:hover{background:var(--ink);color:#fff}
+[data-blue] a:focus-visible,[data-blue] button:focus-visible{outline:2px solid currentColor;outline-offset:4px;box-shadow:0 0 0 4px var(--bg)}
+[data-blue] .stage{align-items:stretch}
+[data-blue] .shot{width:45%;background:#12151a;isolation:isolate}
+[data-blue] .shot:after{inset:68% 0 0;background:linear-gradient(transparent,#000a)}
+[data-blue] .lead{object-position:50% 41%}
+[data-blue] .controls{left:6%;bottom:6%;gap:8px}
+[data-blue] .controls button{border:1px solid #fff9;background:#090c10a8}
+[data-blue] .controls button:hover{background:var(--brand);color:var(--ink)}
+[data-blue] .counter{color:#fff;font-weight:600}
+[data-blue] .counter div{height:3px}
+[data-blue] .counter i{background:var(--brand)}
+[data-blue] .copy{display:flex;flex-direction:column;justify-content:center;width:55%;padding:var(--pad) var(--pad) var(--pad) 1.5%}
+[data-blue] .eyebrow{font-weight:650;letter-spacing:.01em}
+[data-blue] .eyebrow i{width:13px;height:13px;background:var(--brand);transform:rotate(45deg)}
+[data-blue] h1{line-height:1.01;margin:.34em 0 .32em;letter-spacing:-.025em}
+[data-blue] .copy p{color:var(--sub);font-size:clamp(17px,1.4vw,23px);line-height:1.55;max-width:24em}
+[data-blue] .actions{margin-top:clamp(28px,2.5vw,40px)}
+[data-blue] .btn{color:#fff;border:0;gap:20px;font-weight:650;min-height:56px}
+[data-blue] .btn svg{color:var(--brand)}
+[data-blue] .btn:hover{filter:none;background:#162436}
+[data-blue] .btn:hover svg{transform:translateX(-3px)}
+[data-blue] .textlink{gap:11px;font-weight:650}
+[data-blue] .textlink svg{color:var(--brand)}
+[data-blue] .numbers{border:0;background:var(--ink)}
+[data-blue] .numbers .wrap{min-height:clamp(110px,8.6vw,144px)}
+[data-blue] .numbers b{font-weight:750;font-size:clamp(39px,3.6vw,61px)}
+[data-blue] .numbers svg{width:22px;height:22px}
+[data-blue] .numbers .wrap>div>span{max-width:7.5em;font-weight:500}
+[data-blue] .kicker{color:currentColor}
+[data-blue] .kicker:before{background:var(--brand);width:32px;height:4px}
+[data-blue] h2{font-size:clamp(38px,4.7vw,78px);letter-spacing:-.026em}
+[data-blue] h3{letter-spacing:-.02em}
+[data-blue] .courses{gap:2vw}
+[data-blue] .courses article{border:0;border-top:6px solid var(--brand);background:#fff}
+[data-blue] .courses article>div{padding:clamp(24px,3vw,48px)}
+[data-blue] .courses span{color:var(--txt);display:flex;align-items:center;gap:10px}
+[data-blue] .courses span:before{content:"";background:var(--brand);width:8px;height:8px;transform:rotate(45deg)}
+[data-blue] .courses .pick{display:inline-flex;border-bottom:2px solid var(--brand);color:inherit}
+[data-blue] .courses .pick svg{color:var(--brand)}
+[data-blue] .bio{background:var(--ink);color:#fff;--sub:#d8dce1}
+[data-blue] .bio img{object-position:50% 7%;filter:grayscale(1) drop-shadow(var(--shift,-17px 17px) 0 var(--edge,var(--brand)))}
+[data-blue] .bio .textlink{border-bottom:2px solid var(--brand);color:#fff}
+[data-blue] .gallery{gap:clamp(8px,1vw,18px)}
+[data-blue] blockquote{position:relative;font-weight:600;letter-spacing:-.018em;line-height:1.32}
+[data-blue] blockquote:before{content:"";width:42px;height:5px;background:var(--brand);display:block;margin:0 auto 25px}
+[data-blue] cite{color:inherit}
+[data-blue] #contact{background:var(--brand);--sub:var(--ink);--accent:var(--ink)}
+[data-blue] #contact .kicker:before{background:currentColor}
+[data-blue] #contact .pick{color:inherit;text-align:right}
+[data-blue] #contact .tel{font-weight:750}
+[data-blue] form{--bg:#fff;--txt:var(--ink);--sub:#344251;--accent:#00599f;background:var(--bg);color:var(--txt);border:0;box-shadow:-12px 12px 0 var(--ink)}
+[data-blue] form input,[data-blue] form select{border-color:#929ca5}
+[data-blue] form :is(input,select):focus{border-color:var(--brand)}
+[data-blue] dialog{--bg:white;--txt:var(--ink);--sub:#34373d;--accent:#00599f}
+[data-blue] footer nav button:hover{color:#fff;text-decoration-color:var(--brand)}
+
+
+[data-blue=split] header{background:var(--ink);color:white;--word:#fff}
+[data-blue=split] .bar{border-bottom:1px solid #ffffff33}
+[data-blue=split] header nav :is(a,button):hover{color:white;text-decoration-color:var(--brand)}
+[data-blue=split] .book{border-color:#ffffff70}
+[data-blue=split] .book:hover{border-color:var(--brand)}
+[data-blue=split] .stage{background:transparent}
+[data-blue=split] .copy{display:block;padding:0;width:52%}
+[data-blue=split] .titleBlock{background:var(--ink);color:#fff;padding:var(--pad) 0 clamp(32px,3.6vw,70px);box-shadow:0 -2px var(--ink);position:relative}
+[data-blue=split] .titleBlock:before{content:"";position:absolute;inset:0 -100vw;z-index:-1;background:var(--ink)}
+[data-blue=split] #academy{overflow:clip}
+[data-blue=split] .eyebrow{color:#fff}
+[data-blue=split] h1{margin-bottom:0;font-size:min(6.75vw,110px);line-height:1.04}
+[data-blue=split] h1 span{color:var(--brand)}
+[data-blue=split] .copy p{margin-top:clamp(30px,3vw,56px)}
+[data-blue=split] .actions{margin-top:clamp(22px,2.15vw,36px);margin-bottom:var(--pad)}
+[data-blue=split] .actions .btn{color:var(--ink);background:var(--brand)}
+[data-blue=split] .actions .btn svg{color:var(--ink)}
+[data-blue=split] .actions .btn:hover{box-shadow:4px 4px 0 var(--ink)}
+[data-blue=split] .shot{inset:0 auto 0 0;width:43.5%;z-index:1}
+[data-blue=split] .shot:before{content:"";position:absolute;top:0;right:-12px;bottom:0;width:12px;background:var(--brand)}
+[data-blue=split] .numbers{background:var(--brand);color:var(--ink);width:100%;max-width:none}
+[data-blue=split] .numbers .wrap{width:var(--w);max-width:var(--max)}
+[data-blue=split] .numbers :is(b span,.wrap>div>span){color:var(--ink)}
+[data-blue=split] .numbers svg{color:var(--ink)}
+[data-blue=split] .numbers .wrap>div>span{font-weight:600}
+[data-blue=split] .bio{background:var(--brand);color:var(--ink);--sub:var(--ink)}
+[data-blue=split] .bio img{--edge:var(--ink)}
+[data-blue=split] .bio .textlink,[data-blue=split] .bio svg{color:inherit;border-color:currentColor}
+[data-blue=split] .bio .kicker:before{background:var(--ink)}
+[data-blue=split] #contact{background:var(--ink);color:#fff;--sub:#e1e5e8}
+[data-blue=split] form{box-shadow:-13px 13px 0 var(--brand)}
+[data-blue=split] footer{border-top:1px solid #ffffff50}
+[data-blue=split] #navigation{background:var(--ink)}
+
+@media(max-width:1080px){
+  :root[data-skin=club][data-blue]{--hero:450px;--pad:3.8vw;--size:6vw}
+  [data-blue] .btn{min-height:50px;gap:10px}
+  [data-blue] .actions{gap:18px}
+  [data-blue] .copy p{max-width:22em}
+  [data-blue] .numbers svg{width:18px}
+  [data-blue=split] .copy{width:52%}
+}
+@media(min-width:761px) and (max-width:1030px){
+  [data-blue] .numbers .wrap{align-items:start;padding-block:24px}
+  [data-blue] .numbers svg{margin-top:12px}
+  [data-blue] .numbers .wrap>div>span{max-width:8em}
+  [data-blue] .numbers .wrap>div{justify-items:center;text-align:center}
+}
+@media(max-width:760px){
+  :root[data-skin=club][data-blue]{--size:clamp(38px,11.12vw,74px);--pad:6vw;--w:92%}
+  [data-blue] .stage{min-height:0}
+  [data-blue] .shot{width:100%;inset:auto;height:clamp(235px,67vw,430px)}
+  [data-blue] .lead{object-position:50% 38%}
+  [data-blue] .controls{left:5%;bottom:7%}
+  [data-blue] .controls button{width:44px;height:44px}
+  [data-blue] .copy{width:100%;padding:26px 5.3% 30px}
+  [data-blue] h1{font-size:var(--size);line-height:1.04;margin:.36em 0}
+  [data-blue] .copy p{font-size:16px;line-height:1.55;max-width:28em}
+  [data-blue] .actions{margin-top:23px;gap:16px}
+  [data-blue] .btn{gap:8px;min-height:50px;padding-inline:14px}
+  [data-blue] .textlink{gap:7px}
+  [data-blue] .eyebrow{font-size:13px;gap:9px}
+  [data-blue] .eyebrow i{width:10px;height:10px}
+  [data-blue] .numbers b{font-size:34px}
+  [data-blue] .numbers .wrap>div>span{max-width:none}
+  [data-blue] .numbers .wrap{width:89.4%;row-gap:19px;min-height:0}
+  [data-blue] .bio img{--shift:-8px 8px}
+
+  [data-blue] .courses{gap:25px}
+  [data-blue] form{padding:21px;box-shadow:-6px 6px var(--ink)}
+  [data-blue=split] form{box-shadow:-6px 6px var(--brand)}
+  [data-blue=split] .bar{border:0}
+  [data-blue=split] .shot{border-bottom:7px solid var(--brand)}
+  [data-blue=split] .shot:before{display:none}
+  [data-blue=split] #academy{background:linear-gradient(var(--ink) 0 48%,var(--paper) 48%)}
+  [data-blue=split] .copy{padding:0}
+  [data-blue=split] .titleBlock{padding:24px 1.5% 23px}
+  [data-blue=split] h1{font-size:clamp(40px,12vw,72px)}
+  [data-blue=split] h1{margin:.27em 0 0}
+  [data-blue=split] .copy p{margin:20px 1.5% 0}
+  [data-blue=split] .actions{margin:18px 1.5% 26px}
+  [data-blue=split] .numbers .wrap,[data-blue=frame] .numbers .wrap{width:88%}
+}
+@media(max-width:410px){
+  [data-blue] .actions{gap:12px}
+  [data-blue] .btn{gap:5px;padding-inline:11px}
+}
+@media(max-width:365px){
+  [data-blue] .actions{flex-direction:column;align-items:stretch;gap:6px}
+  [data-blue] .actions>*{width:100%}
+}
+@media(forced-colors:active){[data-blue] .brand img{opacity:1}[data-blue] .brand:after{display:none}}
