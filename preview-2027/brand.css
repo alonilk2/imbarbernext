@@ -71,9 +71,6 @@
 [data-blue] #contact .kicker:before{background:currentColor}
 [data-blue] #contact .pick{color:inherit;text-align:right}
 [data-blue] #contact .tel{font-weight:750}
-[data-blue] form{--bg:#fff;--txt:var(--ink);--sub:#344251;--accent:#00599f;background:var(--bg);color:var(--txt);border:0;box-shadow:-12px 12px 0 var(--ink)}
-[data-blue] form input,[data-blue] form select{border-color:#929ca5}
-[data-blue] form :is(input,select):focus{border-color:var(--brand)}
 [data-blue] dialog{--bg:white;--txt:var(--ink);--sub:#34373d;--accent:#00599f}
 [data-blue] footer nav button:hover{color:#fff;text-decoration-color:var(--brand)}
 
@@ -108,7 +105,6 @@
 [data-blue=split] .bio .textlink,[data-blue=split] .bio svg{color:inherit;border-color:currentColor}
 [data-blue=split] .bio .kicker:before{background:var(--ink)}
 [data-blue=split] #contact{background:var(--ink);color:#fff;--sub:#e1e5e8}
-[data-blue=split] form{box-shadow:-13px 13px 0 var(--brand)}
 [data-blue=split] footer{border-top:1px solid #ffffff50}
 [data-blue=split] #navigation{background:var(--ink)}
 
@@ -147,8 +143,6 @@
   [data-blue] .bio img{--shift:-8px 8px}
 
   [data-blue] .courses{gap:25px}
-  [data-blue] form{padding:21px;box-shadow:-6px 6px var(--ink)}
-  [data-blue=split] form{box-shadow:-6px 6px var(--brand)}
   [data-blue=split] .bar{border:0}
   [data-blue=split] .shot{border-bottom:7px solid var(--brand)}
   [data-blue=split] .shot:before{display:none}
@@ -170,3 +164,13 @@
   [data-blue] .actions>*{width:100%}
 }
 @media(forced-colors:active){[data-blue] .brand img{opacity:1}[data-blue] .brand:after{display:none}}
+
+/* Local file URLs may be blocked when used as CSS masks. */
+.local-file[data-blue] .brand:after{display:none}
+.local-file[data-blue] .brand img{opacity:1}
+.local-file[data-blue]:not([data-blue=split]) header .brand img{filter:brightness(0)}
+.local-file[data-blue]:not([data-blue=split]) header .brand:before{content:"";position:absolute;inset:0;background:url(media/logo.webp) center / contain no-repeat;clip-path:inset(0 62% 0 0);z-index:1}
+@media(max-width:365px){
+ [data-blue] .copy h1{font-size:10.8vw}
+ [data-blue=split] .copy h1,[data-blue=frame] .copy h1{font-size:11.75vw}
+}

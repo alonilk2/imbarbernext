@@ -6,6 +6,7 @@ if (blueMode) {
  topBlock.className='titleBlock';
  topBlock.append(one('.eyebrow'),one('h1'));
  wrap.prepend(topBlock);
+ if(location.protocol==='file:')root.classList.add('local-file');
  root.style.setProperty('--logo','url("'+picture('logo')+'")');
  if(blueMode==='frame')one('.shot').insertAdjacentHTML('beforeend','<svg aria-hidden="true" class="stamp" viewBox="0 0 24 24"><use href="#star"/></svg>');
  // Provide the comparison toolbar with the nearest visible section.
