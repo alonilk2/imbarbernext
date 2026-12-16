@@ -3,7 +3,7 @@ import { SiFacebook, SiInstagram, SiTiktok } from "react-icons/si";
 export default function Socials({
   links = {
     facebook: "https://www.facebook.com/idanbarber",
-    instagram: "https://www.instagram.com/imbarber_academy",
+    instagram: "https://www.instagram.com/mavlayev_barbers/",
     tiktok: "https://www.tiktok.com/@idan_mavlayev?lang=he-IL",
   },
   iconSize = 24,
