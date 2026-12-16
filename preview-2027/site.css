@@ -119,15 +119,9 @@ cite{display:block;color:var(--accent);font:600 17px/1.5 Heebo;margin-top:15px}
 .contactGrid>div{align-self:center}
 address{gap:10px;font-style:normal;font-size:18px}
 .tel{display:block;width:max-content;margin-block:10px;font-size:24px;font-weight:600}
-form{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:var(--gap);min-width:0}
-form label{display:block;margin:15px 0;font-weight:500}
-form p,.contactGrid form p{font-size:16px;margin:4px 0 18px}
-form p button{text-decoration:underline;color:var(--accent)}
 input,select{width:100%;min-width:0;border:1px solid var(--sub);border-radius:var(--r);padding:10px 14px;background:var(--bg);margin-top:6px;color:var(--txt);font-weight:400}
 input::placeholder{color:var(--sub)}
 input[type=tel]{text-align:right}
-form .btn{width:100%;margin-top:25px}
-[role=status]:not(:empty){margin-top:18px}
 footer{background:#0c1016;color:#fff;padding-block:40px}
 footer .wrap{gap:22px;flex-wrap:wrap;justify-content:space-between}
 footer .small{font-size:14px;color:#b6bbc0;border-top:1px solid #ffffff25;margin-top:28px;padding-top:22px}
@@ -218,3 +212,24 @@ body:has(dialog[open]){overflow:hidden}
  .eyebrow i{width:18px}
 }
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+
+[data-blue] .reach{--sub:#344251;background:#fff;color:var(--ink);padding:var(--gap);min-width:0;box-shadow:-10px 10px var(--ink)}
+[data-blue=split] .reach{box-shadow:-10px 10px var(--brand)}
+[data-blue] .reach h3{font-size:clamp(25px,2.5vw,42px)}
+[data-blue] .reach .btn{margin:22px 0 30px;width:100%;gap:12px}
+[data-blue] .reach label{display:block;font-weight:600}
+[data-blue] .reach select{color:var(--ink);background:white;border:1px solid #76818e}
+[data-blue] .reach .mail,.quick a{display:flex;align-items:center;gap:8px;font-weight:650;color:#00599f;text-decoration:underline;text-underline-offset:4px;min-height:44px}
+[data-blue] .reach .mail{margin-top:16px}
+[data-blue] .reach p{margin:4px 0 8px;font-size:16px}
+[data-blue] .reach>bdi{font-size:15px}
+[data-blue] .contactGrid .pick{width:fit-content;max-width:100%;margin-top:12px}
+#detail .quick{margin-top:20px}
+#detail .quick a{margin-top:3px;flex-wrap:wrap;overflow-wrap:anywhere}
+#detail h2{font-size:clamp(31px,5vw,42px)}
+[data-blue] .courses article{display:flex;flex-direction:column}
+[data-blue] .courses article>div{flex:1;display:flex;flex-direction:column;align-items:start}
+[data-blue] .courses article p{margin-bottom:20px}
+[data-blue] .courses article .pick{margin-top:auto}
+[data-blue] .courses article img{height:auto;object-fit:cover}
+@media(max-width:760px){[data-blue] .reach{padding:21px}[data-blue] .copy p{font-size:16px}}
