@@ -4,7 +4,7 @@
   --bg:var(--paper);--surface:#e7ebef;--txt:var(--ink);--sub:#32383e;
   --accent:#00599f;--line:#11192235;--button:var(--ink);--word:var(--ink);
   --pad:clamp(32px,4.4vw,80px);--hero:clamp(510px,41.8vw,720px);
-  --size:clamp(62px,6.15vw,102px);--w:91%;--space:clamp(62px,6.7vw,112px);
+  --size:min(6vw,94px);--w:91%;--space:clamp(62px,6.7vw,112px);
 }
 [data-blue] body{font-family:Heebo,Arial,sans-serif}
 [data-blue] .brand{display:block;position:relative}
@@ -97,7 +97,7 @@
   [data-blue] .numbers .wrap>div{justify-items:center;text-align:center}
 }
 @media(max-width:760px){
-  :root[data-skin=club][data-blue]{--size:clamp(38px,11.12vw,74px);--pad:6vw;--w:92%}
+  :root[data-skin=club][data-blue]{--size:min(10.7vw,74px);--pad:6vw;--w:92%}
   [data-blue] .stage{min-height:0}
   [data-blue] .shot{width:100%;inset:auto;height:clamp(235px,67vw,430px)}
   [data-blue] .lead{object-position:50% 38%}
@@ -134,6 +134,6 @@
 .local-file[data-blue]:not([data-blue=split]) header .brand img{filter:brightness(0)}
 .local-file[data-blue]:not([data-blue=split]) header .brand:before{content:"";position:absolute;inset:0;background:url(media/logo.webp) center / contain no-repeat;clip-path:inset(0 62% 0 0);z-index:1}
 @media(max-width:365px){
- [data-blue] .copy h1{font-size:10.8vw}
- [data-blue=split] .copy h1,[data-blue=frame] .copy h1{font-size:11.75vw}
+ [data-blue] .copy h1{font-size:10.7vw}
+ [data-blue=split] .copy h1,[data-blue=frame] .copy h1{font-size:11.4vw}
 }
