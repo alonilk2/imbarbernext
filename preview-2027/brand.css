@@ -1,6 +1,6 @@
 /* Variations of the same poster layout. All saturated areas use $blue-primary. */
 :root[data-skin=club][data-blue]{
-  --brand:#007FE3;--ink:#080b10;--paper:#f6f7f8;--acid:var(--brand);
+  --brand:#007FE3;--ink:#080b10;--paper:#FAF7EF;--acid:var(--brand);
   --bg:var(--paper);--surface:#e7ebef;--txt:var(--ink);--sub:#32383e;
   --accent:#00599f;--line:#11192235;--button:var(--ink);--word:var(--ink);
   --pad:clamp(32px,4.4vw,80px);--hero:clamp(510px,41.8vw,720px);
@@ -80,7 +80,7 @@
 [data-blue=frame] .bar{border-bottom:1px solid var(--line)}
 [data-blue=frame] .book{background:var(--ink);color:#fff}
 [data-blue=frame] .book:hover{border-color:var(--brand)}
-[data-blue=frame] #academy{background:linear-gradient(to bottom,var(--paper) 0 86%,var(--ink) 86%)}
+[data-blue=frame] #welcome{background:linear-gradient(to bottom,var(--paper) 0 86%,var(--ink) 86%)}
 [data-blue=frame] .stage{background:transparent;min-height:clamp(550px,43.2vw,755px)}
 [data-blue=frame] .shot{width:43.5%;left:var(--depth);bottom:var(--depth);top:calc(var(--pad) * .7);box-shadow:calc(-1 * var(--depth)) var(--depth) 0 var(--brand)}
 [data-blue=frame] .stamp{display:block;color:var(--brand);position:absolute;top:11%;right:-9.5%;width:19%;height:auto;stroke-linecap:butt;transform:rotate(13deg);pointer-events:none}
@@ -139,11 +139,11 @@
   [data-blue=frame] h1{font-size:min(11.45vw,72px)}
   [data-blue=split] .numbers .wrap,[data-blue=frame] .numbers .wrap{width:88%}
   [data-blue=frame] .stage{padding-top:22px}
-  [data-blue=frame] #academy{background:var(--paper)}
+  [data-blue=frame] #welcome{background:var(--paper)}
   [data-blue=frame] .copy{order:-1;padding:6px 1.5% 27px}
   [data-blue=frame] .shot{width:94%;align-self:flex-start;margin-bottom:0;box-shadow:-12px 12px 0 var(--brand)}
   [data-blue=frame] .stamp{width:18%;top:10%;right:auto;left:-5%}
-  [data-blue=frame] #academy:after{content:"";position:absolute;inset:auto 0 0;height:16%;background:var(--ink);z-index:-1}
+  [data-blue=frame] #welcome:after{content:"";position:absolute;inset:auto 0 0;height:16%;background:var(--ink);z-index:-1}
   [data-blue=frame] .numbers .wrap{padding-top:40px}
 }
 @media(max-width:410px){
@@ -159,8 +159,8 @@
 /* Local file URLs may be blocked when used as CSS masks. */
 .local-file[data-blue] .brand:after{display:none}
 .local-file[data-blue] .brand img{opacity:1}
-.local-file[data-blue]:not([data-blue=split]) header .brand img{filter:brightness(0)}
-.local-file[data-blue]:not([data-blue=split]) header .brand:before{content:"";position:absolute;inset:0;background:url(media/logo.webp) center / contain no-repeat;clip-path:inset(0 62% 0 0);z-index:1}
+.local-file[data-blue] header .brand img{filter:brightness(0)}
+.local-file[data-blue] header .brand:before{content:"";position:absolute;inset:0;background:url(media/logo.webp) center / contain no-repeat;clip-path:inset(0 62% 0 0);z-index:1}
 @media(max-width:365px){
  [data-blue] .copy h1{font-size:10.7vw}
  [data-blue=split] .copy h1,[data-blue=frame] .copy h1{font-size:11.4vw}
