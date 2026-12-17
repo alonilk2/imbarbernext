@@ -32,7 +32,7 @@ nav a:hover,nav button:hover,.textlink:hover,.pick:hover{color:var(--accent);tex
 .book span{margin-inline-start:-5px}
 .book:hover{background:var(--surface);border-color:var(--txt)}
 #toggle{display:none}
-#academy{position:relative;isolation:isolate}
+#welcome{position:relative;isolation:isolate}
 .stage{display:flex;align-items:center;justify-content:space-between;min-height:var(--hero)}
 .copy{padding:40px 0;width:51%;position:relative}
 .shot{position:relative;order:2}

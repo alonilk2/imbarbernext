@@ -11,7 +11,7 @@ if (blueMode) {
  if(blueMode==='frame')one('.shot').insertAdjacentHTML('beforeend','<svg aria-hidden="true" class="stamp" viewBox="0 0 24 24"><use href="#star"/></svg>');
  // Provide the comparison toolbar with the nearest visible section.
  if(parent!==window){
- const sections=['top','courses','bio','work','contact'];
+ const sections=['top','facials','barber','courses','bio','work','contact'];
  one('.bio').id='bio';
  const go=key=>{
   if(!sections.includes(key))return;
