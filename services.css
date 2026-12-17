@@ -1,0 +1,152 @@
+/* Ivory paper and navy from the printed menu, paired with the original blue. */
+:root[data-skin=club][data-blue]{
+ --paper:#FAF7EF;--warm:#F3E9D6;--navy:#0C1D30;--ink:#0B1928;
+ --bg:var(--paper);--surface:var(--warm);--line:#10273e38;--sub:#373f44;
+}
+[data-blue] .bar{gap:18px}
+[data-blue] .bar nav{gap:clamp(17px,2.5vw,46px)}
+[data-blue] .book{white-space:nowrap}
+[data-blue] .lead[src$="facial.webp"]{filter:none;object-position:74% 48%}
+[data-blue] .shot:after{background:linear-gradient(transparent,#031021a8)}
+[data-blue] .controls button{background:#071729a6}
+[data-blue] .actions .textlink{white-space:nowrap}
+[data-blue] .copy p{max-width:25.5em}
+[data-blue=full] h1 span{color:var(--paper)}
+[data-blue=full] .copy p{color:#061322}
+[data-blue=full] .actions .btn{color:var(--paper)}
+[data-blue=frame] .stamp{top:9%;width:16%;right:-8%}
+[data-blue=frame] .bio{background:var(--warm)}
+[data-blue=frame] .barber{background:var(--warm);color:var(--ink);--sub:#373f44}
+[data-blue=frame] .cuts{border-color:var(--line)}
+[data-blue=frame] .cuts small,[data-blue=frame] .barber .textlink:hover{color:var(--ink)}
+[data-blue=frame] .barber .btn{background:var(--ink);color:var(--paper)}
+[data-blue] .bio:not(#barber) .wrap>div{max-width:32em}
+[data-blue] .serviceLinks{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;
+ color:var(--ink);background:var(--paper);border-bottom:1px solid #bcae99;
+ padding:clamp(22px,2.4vw,44px) 0;
+}
+.serviceLinks a{display:flex;align-items:center;gap:1.45vw;padding:2px 3vw}
+.serviceLinks a:first-child{padding-inline-start:0}
+.serviceLinks a:last-child{padding-inline-end:0}
+.serviceLinks a+a{border-inline-start:1px solid #bcae99}
+.serviceLinks strong,.serviceLinks small{display:block}
+.serviceLinks strong{font:700 clamp(21px,1.85vw,32px)/1.3 Rubik,Arial,sans-serif}
+.serviceLinks small{font-size:clamp(15px,1.2vw,20px);font-weight:400;margin-top:2px}
+.serviceLinks svg:last-child{margin-inline-start:auto;transform:rotate(-45deg);transition:transform .2s}
+.serviceLinks a:hover{text-decoration:none;color:#00599f}
+.serviceLinks a:hover svg:last-child{transform:translateY(4px)}
+.serviceLinks .serviceIcon{width:clamp(37px,3.4vw,57px);height:auto;color:var(--brand);stroke-width:2}
+[data-blue=frame] .serviceLinks{
+ color:var(--paper);background:var(--ink);border:0;
+ box-shadow:0 0 0 100vmax var(--ink);clip-path:inset(0 -100vmax);
+}
+[data-blue=frame] .serviceLinks a:hover{color:var(--paper);text-decoration:underline}
+[data-blue=frame] .serviceLinks a+a{border-color:#ffffff59}
+[data-blue=split] header#top{background:var(--warm);color:var(--ink);--word:var(--ink)}
+[data-blue=split] .bar{border-bottom:1px solid #0b192824}
+[data-blue=split] header#top #navigation{background:var(--warm)}
+[data-blue=split] header#top nav :is(a,button):hover{color:var(--accent)}
+[data-blue=split] .book{border-color:var(--ink)}
+[data-blue=split] .book:hover{background:var(--ink);color:var(--paper)}
+[data-blue=split] #welcome{background:var(--paper)}
+[data-blue=split] .titleBlock{color:var(--paper)}
+[data-blue=split] .eyebrow{color:var(--paper)}
+[data-blue=split] .copy{padding-right:1.4%}
+[data-blue=split] .serviceLinks{background:var(--warm);box-shadow:0 0 0 100vmax var(--warm);clip-path:inset(0 -100vmax);border:0}
+[data-blue] #facials .sectionTitle{align-items:center}
+#facials .sectionTitle p{max-width:min(43%,32em)}
+.treatments{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.7vw,34px)}
+.treatments article{background:var(--warm);padding:clamp(23px,2.4vw,44px);border-top:4px solid var(--brand);position:relative}
+.treatments .menuLabel{display:flex;align-items:center;justify-content:space-between;color:#00559c;font-weight:650;font-size:clamp(15px,1.16vw,19px);z-index:auto}
+.treatments .menuLabel bdi{letter-spacing:.08em;margin-right:.25em}
+.treatments svg{stroke-linecap:butt;width:23px;height:23px;color:var(--brand)}
+.treatments h3{margin:clamp(20px,2vw,35px) 0 16px;line-height:1.2;font-size:clamp(22px,2.07vw,37px)}
+.timing{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-block:1px solid #18283d35;padding-block:12px}
+.timing time{font-size:clamp(15px,1.15vw,20px)}
+.timing .amount{font:650 clamp(21px,1.7vw,30px) Rubik,Arial,sans-serif;direction:rtl;white-space:nowrap}
+.treatments article p{font-size:clamp(17px,1.27vw,21px);line-height:1.65;margin-top:18px}
+.treatments .combined{background:var(--navy);color:var(--paper);--sub:#f1eadf}
+.combined .menuLabel{color:#f2d49f}
+.combined .timing{border-color:#e7d6b74a}
+.combined:after{content:"";position:absolute;inset:auto auto 0 0;width:clamp(32px,3vw,54px);aspect-ratio:1;background:linear-gradient(45deg,transparent 40%,#e8ca99 41% 53%,transparent 54%)}
+.arrange{display:flex;align-items:center;gap:clamp(18px,2vw,32px);margin-top:clamp(26px,2.5vw,42px)}
+.arrange p{font-size:clamp(16px,1.25vw,20px)}
+.arrange .btn{flex:none}
+.barber{background:var(--navy);color:var(--paper);--sub:#f3ebe0}
+.barber .wrap{display:grid;grid-template-columns:1.22fr 1fr;align-items:stretch;gap:6%}
+.barberCopy{align-self:center;padding:clamp(40px,5vw,96px) 0}
+.barber .wrap>img{width:100%;height:100%;min-height:0;object-fit:cover;object-position:55% 45%;aspect-ratio:1}
+.barberCopy p{margin-block:22px;max-width:31em}
+.cuts{display:flex;gap:1.7vw;justify-content:space-between;padding:20px 0;border-block:1px solid #fff3}
+.cuts span{font-weight:700;font-size:clamp(17px,1.44vw,24px)}
+.cuts small{display:block;font-size:clamp(14px,1vw,18px);font-weight:400;color:#efe4d6}
+[data-blue] .barber .btn{background:var(--paper);color:var(--ink)}
+[data-blue] .barber .textlink:hover{color:#fff}
+[data-blue] #courses .sectionTitle{align-items:center}
+#courses .sectionTitle h2{font-size:clamp(38px,4.4vw,72px)}
+[data-blue] #courses .numbers{margin:0 0 var(--gap);width:100%;min-height:0;border-block:1px solid var(--line);color:var(--ink);background:var(--warm)}
+[data-blue] #courses .numbers .wrap{width:93%;min-height:110px;border:0}
+[data-blue] #courses .numbers .wrap>div>span{color:inherit}
+[data-blue] #courses .numbers b{font-size:clamp(30px,3.15vw,54px)}
+[data-blue] #courses .numbers svg,[data-blue] #courses .numbers b span{color:var(--brand)}
+[data-blue] #courses .courses article{background:var(--warm)}
+[data-blue=frame] #courses .courses article{background:#152a3e}
+[data-blue=frame] #courses .numbers{background:#152a3e;color:var(--paper)}
+[data-blue] .reach{background:var(--paper)}
+[data-blue=split] #contact .reach{box-shadow:-10px 10px var(--brand)}
+[data-blue] .reach select{background:#fffcf6}
+[data-blue] #contact .reach label{font-size:17px;font-weight:600}
+[data-blue] #contact .reach .mail{color:#00559c}
+[data-blue] #contact .reach>p{color:#38404a}
+[data-blue] .bio img{object-position:50% 5%}
+[data-blue] #work{background:var(--paper)}
+@media(max-width:1080px){
+ .serviceLinks a{padding-inline:2vw}
+ .serviceLinks a svg:last-child{width:17px}
+ .serviceLinks strong{font-size:20px}
+ .serviceLinks small{font-size:14px}
+ .barber .wrap{gap:4%;grid-template-columns:1.4fr 1fr}
+ .barber .actions{flex-wrap:wrap}
+ .treatments article{padding:20px}
+ .timing{gap:4px 10px}
+ .treatments h3{min-height:2.4em;display:flex;align-items:end}
+ .timing time{width:100%}
+ [data-blue] .copy .actions{gap:12px}
+ [data-blue] .copy .actions a{font-size:16px}
+}
+@media(max-width:760px){
+ [data-blue] .copy .actions a{font-size:15px}
+ [data-blue] .copy p{max-width:100%}
+ [data-blue] .lead[src$="facial.webp"]{object-position:70% 48%}
+ [data-blue=split] #welcome{background:linear-gradient(var(--ink) 0 46%,var(--paper) 46%)}
+ [data-blue=split] .copy{padding:0}
+ [data-blue=frame] .stamp{right:auto;left:-6%}
+ [data-blue] .serviceLinks{padding:20px 0}
+ .serviceLinks a{display:flex;flex-direction:column;gap:6px;text-align:center;padding:0 2px;justify-content:center}
+ .serviceLinks a svg:last-child,.serviceLinks small{display:none}
+ .serviceLinks .serviceIcon{width:32px}
+ .serviceLinks strong{font-size:clamp(14px,3.85vw,20px)}
+ [data-blue] #facials .sectionTitle,[data-blue] #courses .sectionTitle{align-items:stretch}
+ #facials .sectionTitle p{max-width:none}
+ .treatments{grid-template-columns:1fr;gap:16px}
+ .treatments article{padding:22px}
+ .treatments h3{font-size:26px;min-height:0;margin:12px 0 14px}
+ .timing time{width:auto}
+ .treatments article p{font-size:17px;margin-top:13px}
+ .arrange{flex-direction:column;align-items:start;gap:12px}
+ .arrange .btn{width:100%}
+ .barber .wrap{grid-template-columns:1fr;gap:0}
+ .barber .wrap>img{order:-1;aspect-ratio:1.27;height:auto;margin-top:25px}
+ .cuts{gap:8px;display:grid;grid-template-columns:1fr}
+ .cuts span{display:flex;align-items:center;justify-content:space-between}
+ [data-blue] .barber .actions{gap:14px}
+ [data-blue] .barber .actions a{font-size:15px}
+ [data-blue] #courses .numbers .wrap{width:88%}
+ #courses .sectionTitle h2{font-size:clamp(33px,8.8vw,48px)}
+}
+@media(max-width:365px){
+ [data-blue] .copy .actions .textlink{width:100%}
+ .serviceLinks strong{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){.serviceLinks svg:last-child{transition:none}}
