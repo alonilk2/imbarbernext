@@ -125,6 +125,46 @@ input[type=tel]{text-align:right}
 footer{background:#0c1016;color:#fff;padding-block:40px}
 footer .wrap{gap:22px;flex-wrap:wrap;justify-content:space-between}
 footer .small{font-size:14px;color:#b6bbc0;border-top:1px solid #ffffff25;margin-top:28px;padding-top:22px}
+footer .creator, .creator-signature {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+}
+footer .creator {
+  min-height:44px;
+  flex-wrap:wrap;
+  gap:5px 16px;
+  padding-block:6px;
+}
+.creator-signature {
+  color:var(--paper);
+  font:600 16px/1.4 Heebo,Arial,sans-serif;
+  transition:color .2s;
+}
+.creator-mark {position:relative;flex:none}
+.creator-mark::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:var(--brand);
+  -webkit-mask:url("media/ab.svg") center/contain no-repeat;
+  mask:url("media/ab.svg") center/contain no-repeat;
+  opacity:0;
+  transition:opacity .2s;
+}
+.creator-signature svg {width:17px;height:17px;color:var(--brand);transition:transform .2s}
+.creator:is(:hover,:focus-visible) .creator-signature {color:#72bfff}
+@supports (mask-image:url("")) or (-webkit-mask-image:url("")) {
+  .creator:is(:hover,:focus-visible) .creator-mark::after {opacity:1}
+}
+.creator:is(:hover,:focus-visible) svg {transform:translate(2px,-2px)}
+@media(min-width:761px) {
+  footer .small > span {flex:1;text-wrap:balance}
+}
+@media(max-width:760px) {
+  footer .creator {align-self:center;flex-direction:column;margin-top:12px}
+}
 footer nav a:hover,footer nav button:hover{color:#fff}
 dialog{padding:0;max-width:min(680px,92vw);background:var(--bg);color:var(--txt);border:1px solid var(--line);border-radius:var(--r)}
 dialog::backdrop{background:#080a10bd}
