@@ -1,3 +1,9 @@
+# Mavlayev Academy
+
+The Hebrew website for a barbershop and training academy. See the [live site](https://imbarber.com/) or read [how the site separates booking from course inquiries](https://www.alondev.com/work/mavlayev-academy/).
+
+לקריאה בעברית על בחירת מסלולי לימוד וקביעת תור, ראו את [סיפור הפרויקט של אקדמיית הספרות](https://www.alondev.com/he/work/mavlayev-academy/).
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/pages/api-reference/create-next-app).
 
 ## Getting Started
