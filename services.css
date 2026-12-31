@@ -153,13 +153,14 @@
 /* Keep the header visible while scrolling; offset anchors so it does not cover them */
 :root{scroll-padding-top:calc(var(--bar) + 12px)}
 header#top{position:sticky;top:0;z-index:20}
-/* Offset shadow: 3px on the booking button and the filled buttons, 8px on the bio photo and contact card only */
+/* Offset shadow: 3px on the booking button and the filled buttons, 8px on the bio photo, reviews and contact card only */
 [data-blue=split]{--lift:var(--brand)}
 [data-blue=split] .copy .actions .btn{--lift:var(--ink)}
 [data-blue=split] header#top .book{background:var(--paper);border:1.5px solid var(--ink)}
 [data-blue=split] header#top .book,[data-blue=split] .btn{box-shadow:-3px 3px 0 var(--lift);transition:transform .18s ease-out,box-shadow .18s ease-out,background .2s,color .2s}
 [data-blue=split] .bio img{--shift:-8px 8px}
-[data-blue=split] #contact .reach{box-shadow:-8px 8px 0 var(--brand)}
+[data-blue=split] #contact .reach,[data-blue=split] .reviews-display{box-shadow:-8px 8px 0 var(--brand)}
+[data-blue=split] .reviews-display{border:0}
 @media(hover:hover){
  [data-blue=split] header#top .book:hover,[data-blue=split] .copy .actions .btn:hover,[data-blue=split] .btn:hover{transform:translate(-2px,2px);box-shadow:-1px 1px 0 var(--lift)}
  [data-blue=split] header#top .book:hover{background:var(--paper);color:var(--ink)}
