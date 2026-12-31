@@ -153,6 +153,27 @@
 /* Keep the header visible while scrolling; offset anchors so it does not cover them */
 :root{scroll-padding-top:calc(var(--bar) + 12px)}
 header#top{position:sticky;top:0;z-index:20}
-/* Booking button in the header: same offset blue shadow as the bio photo and contact card */
-[data-blue=split] header#top .book{background:var(--paper);border:2px solid var(--ink);box-shadow:-4px 4px 0 var(--brand)}
-[data-blue=split] header#top .book:hover{background:var(--ink);color:var(--paper)}
+/* Offset shadow, the site's signature: small on main buttons, medium on highlighted cards */
+[data-blue=split]{--lift:var(--brand)}
+[data-blue=split] header#top .book{background:var(--paper);border:1.5px solid var(--ink)}
+[data-blue=split] .copy .actions .btn{--lift:var(--ink)}
+[data-blue=split] header#top .book,[data-blue=split] .copy .actions .btn,[data-blue=split] .arrange .btn,[data-blue=split] .barber .btn{box-shadow:-3px 3px 0 var(--lift);transition:transform .18s ease-out,box-shadow .18s ease-out,background .2s,color .2s}
+[data-blue=split] .combined,[data-blue=split] .reviews-display{box-shadow:-6px 6px 0 var(--brand)}
+[data-blue=split] .reviews-display{border:0}
+[data-blue=split] .treatments .combined{border-top-color:var(--navy)}
+@media(hover:hover){
+ [data-blue=split] header#top .book:hover,[data-blue=split] .copy .actions .btn:hover,[data-blue=split] .arrange .btn:hover,[data-blue=split] .barber .btn:hover{transform:translate(-2px,2px);box-shadow:-1px 1px 0 var(--lift)}
+ [data-blue=split] header#top .book:hover{background:var(--paper);color:var(--ink)}
+ [data-blue=split] .barber .btn:hover{background:#fff;color:var(--ink)}
+ [data-blue=split] .gallery button{transition:box-shadow .2s ease-out}
+ [data-blue=split] .gallery button:hover{box-shadow:-5px 5px 0 var(--brand)}
+}
+@media(max-width:760px){
+ [data-blue=split] .barber .wrap>img{box-shadow:-6px 6px 0 var(--brand)}
+ [data-blue=split] .arrange .btn{box-shadow:none}
+}
+/* Larger header logo, sized to the space beside the booking button and menu */
+header#top .brand img{width:clamp(178px,14.5vw,216px)}
+@media(max-width:760px){header#top .brand img{width:150px}}
+@media(max-width:410px){header#top .brand img{width:142px}}
+@media(max-width:359px){header#top .brand img{width:118px}}
