@@ -153,7 +153,6 @@
 /* Keep the header visible while scrolling; offset anchors so it does not cover them */
 :root{scroll-padding-top:calc(var(--bar) + 12px)}
 header#top{position:sticky;top:0;z-index:20}
-/* Booking button in the header: brand blue, darkened so the label stays readable */
-[data-blue=split] header#top .book{background:#006ecc;border-color:#006ecc;color:#fff}
-[data-blue=split] header#top .book svg{color:#fff}
-[data-blue=split] header#top .book:hover{background:var(--ink);border-color:var(--ink)}
+/* Booking button in the header: same offset blue shadow as the bio photo and contact card */
+[data-blue=split] header#top .book{background:var(--paper);border:2px solid var(--ink);box-shadow:-4px 4px 0 var(--brand)}
+[data-blue=split] header#top .book:hover{background:var(--ink);color:var(--paper)}
