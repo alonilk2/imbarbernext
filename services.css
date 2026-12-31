@@ -153,25 +153,12 @@
 /* Keep the header visible while scrolling; offset anchors so it does not cover them */
 :root{scroll-padding-top:calc(var(--bar) + 12px)}
 header#top{position:sticky;top:0;z-index:20}
-/* Offset shadow, one rule for the whole site: 3px on every filled button, 6px on every card and framed photo.
-   The three treatment price cards stay flat, with their blue top bar.
-   Always down and to the left. Blue, or ink where the element or its background is already blue. */
-[data-blue=split]{--lift:var(--brand);--shift:-6px 6px}
-[data-blue=split] .copy .actions .btn,[data-blue=split] .bio{--lift:var(--ink)}
-[data-blue=split] header#top .book{background:var(--paper);border:1.5px solid var(--ink)}
-[data-blue=split] header#top .book,[data-blue=split] .btn{box-shadow:-3px 3px 0 var(--lift);transition:transform .18s ease-out,box-shadow .18s ease-out,background .2s,color .2s}
-[data-blue=split] #courses .courses article,[data-blue=split] .gallery button,[data-blue=split] .reviews-display,[data-blue=split] #contact .reach,[data-blue=split] .barber .wrap>img{box-shadow:-6px 6px 0 var(--lift)}
-[data-blue=split] .bio img{--shift:-6px 6px}
-[data-blue=split] #courses .courses article,[data-blue=split] .reviews-display{border:0}
-[data-blue=split] .gallery{gap:clamp(18px,1.6vw,24px)}
-[data-blue=split] .barber .wrap>img{height:auto;margin-block:clamp(40px,5vw,80px)}
+/* Offset shadow, used sparingly: the header booking button, the bio photo and the contact card */
+[data-blue=split] header#top .book{background:var(--paper);border:1.5px solid var(--ink);box-shadow:-3px 3px 0 var(--brand);transition:transform .18s ease-out,box-shadow .18s ease-out}
+[data-blue=split] .bio img{--shift:-8px 8px}
+[data-blue=split] #contact .reach{box-shadow:-8px 8px 0 var(--brand)}
 @media(hover:hover){
- [data-blue=split] header#top .book:hover,[data-blue=split] .copy .actions .btn:hover,[data-blue=split] .btn:hover{transform:translate(-2px,2px);box-shadow:-1px 1px 0 var(--lift)}
- [data-blue=split] header#top .book:hover{background:var(--paper);color:var(--ink)}
- [data-blue=split] .barber .btn:hover{background:#fff;color:var(--ink)}
-}
-@media(max-width:760px){
- [data-blue=split] .barber .wrap>img{margin-block:25px 6px}
+ [data-blue=split] header#top .book:hover{background:var(--paper);color:var(--ink);transform:translate(-2px,2px);box-shadow:-1px 1px 0 var(--brand)}
 }
 /* Larger header logo, sized to the space beside the booking button and menu */
 header#top .brand img{width:clamp(178px,14.5vw,216px)}
