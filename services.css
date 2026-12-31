@@ -150,3 +150,10 @@
  .serviceLinks strong{font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){.serviceLinks svg:last-child{transition:none}}
+/* Booking first: the header stays visible and booking is the main action */
+:root{scroll-padding-top:calc(var(--bar) + 12px)}
+header#top{position:sticky;top:0;z-index:20}
+[data-blue=split] header#top .book,[data-blue=split] .copy .actions .btn.cta{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+[data-blue=split] header#top .book:hover,[data-blue=split] .copy .actions .btn.cta:hover{background:#163654;color:var(--paper)}
+[data-blue=split] .copy .actions .btn.cta svg{color:var(--paper)}
+@media(max-width:760px){[data-blue] .copy .actions .btn.cta{width:100%;min-height:56px;font-size:18px}}
